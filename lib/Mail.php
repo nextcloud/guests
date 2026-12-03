@@ -73,7 +73,7 @@ class Mail {
 			$message->useTemplate($emailTemplate);
 			$message->setFrom([
 				Util::getDefaultEmailAddress('sharing-noreply')
-					=> $l10n->t('%s via %s', [
+					=> $l10n->t('%1$s via %2$s', [
 						$senderDisplayName,
 						$this->defaults->getName()
 					]),
