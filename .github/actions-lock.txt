@@ -19,7 +19,7 @@ c7225a100b4bb8efa370dddac31f5037 playwright.yml
 af5c2be42514e4f1fe82ea6f651ed0bb psalm-matrix.yml
 3e3f2e8c60b239e731d4ebe4508aca65 release-relay.yml
 221cebeb13a95c8091aa717a63990be8 reuse.yml
-9cd7a228b701fc50652806ab1e62c68c sync-workflow-templates.yml
+b80caa55ba1b5c2e290781536246b098 sync-workflow-templates.yml
 abcb8206c3f6c5a9dc86cccf57846bfc update-nextcloud-ocp-approve-merge.yml
 eebcecadc8d6576aa4f0927e85903254 update-nextcloud-ocp-matrix.yml
 cf8e272546cabbbd1e8c189f3681cfb0 npm-build.yml
