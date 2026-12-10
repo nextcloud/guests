@@ -15,6 +15,7 @@ OC.L10N.register(
     "None" : "Nav",
     "Name" : "Nosaukums",
     "Email" : "E-pasts",
+    "User ID" : "Lietotāja ID",
     "Language" : "Valoda",
     "Unlimited" : "Neierobežota",
     "Error" : "Kļūda"

@@ -20,6 +20,7 @@ OC.L10N.register(
     "Shared By" : "Kunhavigita de",
     "Shared At" : "Kunhavigita",
     "Email" : "Retpoŝtadreso",
+    "User ID" : "Identigilo de uzanto",
     "Invited by" : "Invitita de",
     "Received shares" : "Ricevitaj kunhavoj",
     "No guest accounts created" : "Neniu gastkonto kreita",
