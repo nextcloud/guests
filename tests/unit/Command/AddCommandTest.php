@@ -231,4 +231,22 @@ class AddCommandTest extends TestCase {
 		$output = $this->commandTester->getDisplay();
 		$this->assertStringContainsString('The guest account user "karl" was created successfully', $output);
 	}
+
+	public function testCreateGuestReportsRefusedUid(): void {
+		$this->userManager->method('get')->with('creator')->willReturn($this->createStub(IUser::class));
+		$this->userManager->method('userExists')->with('karl')->willReturn(false);
+		$this->mailer->method('validateMailAddress')->willReturn(true);
+		$this->guestManager->method('createGuest')
+			->willThrowException(new \InvalidArgumentException('Could not create account'));
+
+		$this->commandTester->execute([
+			'created-by' => 'creator',
+			'email' => 'guestid@example.com',
+			'--uid' => 'karl',
+			'--generate-password' => true,
+		]);
+
+		$this->assertStringContainsString('Could not create account', $this->commandTester->getDisplay());
+		$this->assertEquals(1, $this->commandTester->getStatusCode());
+	}
 }

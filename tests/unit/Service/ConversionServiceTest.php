@@ -9,31 +9,33 @@ declare(strict_types=1);
 
 namespace OCA\Guests\Test\Unit\Service;
 
+use NCU\User\Directory\IUserDirectory;
 use OCA\Guests\AppInfo\Application;
 use OCA\Guests\ConfigLexicon;
 use OCA\Guests\Service\ConversionService;
+use OCA\Guests\UserBackend;
 use OCP\Config\IUserConfig;
-use OCP\IDBConnection;
 use OCP\IUser;
 use OCP\Server;
-use PHPUnit\Framework\MockObject\MockObject;
 use Test\TestCase;
 
 /**
  * @group DB
  */
 class ConversionServiceTest extends TestCase {
-	private IDBConnection $db;
-	private IUserConfig&MockObject $userConfig;
+	private const HASH = '3|$argon2id$v=19$dummyhash';
+
+	private IUserDirectory $directory;
+	private IUserConfig $userConfig;
 	private ConversionService $service;
 
 	protected function setUp(): void {
 		parent::setUp();
 
-		$this->db = Server::get(IDBConnection::class);
+		$this->directory = Server::get(IUserDirectory::class);
+		$this->userConfig = Server::get(IUserConfig::class);
 		$this->cleanup();
-		$this->userConfig = $this->createMock(IUserConfig::class);
-		$this->service = new ConversionService($this->db, $this->userConfig);
+		$this->service = new ConversionService($this->directory, $this->userConfig);
 	}
 
 	protected function tearDown(): void {
@@ -42,67 +44,56 @@ class ConversionServiceTest extends TestCase {
 	}
 
 	private function cleanup(): void {
-		foreach (['guests_users', 'users'] as $table) {
-			$query = $this->db->getQueryBuilder();
-			$query->delete($table)
-				->where($query->expr()->eq('uid_lower', $query->createNamedParameter('karl')));
-			$query->executeStatement();
+		$entry = $this->directory->getByLegacyUid('karl');
+		if ($entry !== null) {
+			$this->directory->unassign($entry);
+		}
+		foreach ([ConfigLexicon::USER_CREATED_BY, 'email'] as $key) {
+			$this->userConfig->deleteUserConfig('karl', Application::APP_ID, $key);
 		}
 	}
 
-	private function rowExists(string $table): bool {
-		$query = $this->db->getQueryBuilder();
-		$query->select('uid')
-			->from($table)
-			->where($query->expr()->eq('uid_lower', $query->createNamedParameter('karl')));
-		$result = $query->executeQuery();
-		$uid = $result->fetchOne();
-		$result->closeCursor();
-		return $uid !== false;
+	private function createUser(string $email = 'karl.doe@example.tld'): IUser {
+		$user = $this->createMock(IUser::class);
+		$user->method('getUID')->willReturn('karl');
+		$user->method('getSystemEMailAddress')->willReturn($email === '' ? null : $email);
+		return $user;
 	}
 
 	public function testConvertToGuest(): void {
-		// Seed a regular (database backend) account.
-		$insert = $this->db->getQueryBuilder();
-		$insert->insert('users')
-			->values([
-				'uid' => $insert->createNamedParameter('karl'),
-				'uid_lower' => $insert->createNamedParameter('karl'),
-				'displayname' => $insert->createNamedParameter('Karl Doe'),
-				'password' => $insert->createNamedParameter('3|$argon2id$v=19$dummyhash'),
-			]);
-		$insert->executeStatement();
-
-		$user = $this->createMock(IUser::class);
-		$user->method('getUID')->willReturn('karl');
-		$user->method('getDisplayName')->willReturn('Karl Doe');
-		$user->method('getSystemEMailAddress')->willReturn('karl.doe@example.tld');
-
+		$entry = $this->directory->assign('database', 'karl', 'karl', 'Karl Doe');
+		$this->directory->setPasswordHash('database', $entry, self::HASH);
 		$createdBy = $this->createMock(IUser::class);
 		$createdBy->method('getUID')->willReturn('admin');
 
-		$this->userConfig->expects($this->once())
-			->method('setValueString')
-			->with('karl', Application::APP_ID, ConfigLexicon::USER_CREATED_BY, 'admin');
-
-		$this->service->convertToGuest($user, $createdBy);
+		$this->service->convertToGuest($this->createUser(), $createdBy);
 
 		// The account moved from the database backend to the guests backend,
 		// keeping its user ID, display name and password hash.
-		$this->assertFalse($this->rowExists('users'));
-		$this->assertTrue($this->rowExists('guests_users'));
+		$this->assertNull($this->directory->getByExternalId('database', 'karl'));
+		$guest = $this->directory->getByExternalId(UserBackend::BACKEND_ID, 'karl');
+		$this->assertNotNull($guest);
+		$this->assertSame($entry->getId(), $guest->getId());
+		$this->assertSame('karl', $guest->getLegacyUid());
+		$this->assertSame('Karl Doe', $guest->getDisplayName());
+		$this->assertSame(self::HASH, $this->directory->getPasswordHash(UserBackend::BACKEND_ID, $guest));
+		$this->assertSame('admin', $this->userConfig->getValueString('karl', Application::APP_ID, ConfigLexicon::USER_CREATED_BY));
+		$this->assertSame('karl.doe@example.tld', $this->userConfig->getValueString('karl', Application::APP_ID, 'email'));
+	}
 
-		$query = $this->db->getQueryBuilder();
-		$query->select('password', 'email', 'displayname')
-			->from('guests_users')
-			->where($query->expr()->eq('uid_lower', $query->createNamedParameter('karl')));
-		$result = $query->executeQuery();
-		$row = $result->fetch();
-		$result->closeCursor();
+	public function testKeepsGuestEmailPreference(): void {
+		$this->directory->assign('database', 'karl', 'karl');
+		$this->userConfig->setValueString('karl', Application::APP_ID, 'email', 'invited@example.tld');
 
-		$this->assertIsArray($row);
-		$this->assertSame('3|$argon2id$v=19$dummyhash', $row['password']);
-		$this->assertSame('karl.doe@example.tld', $row['email']);
-		$this->assertSame('Karl Doe', $row['displayname']);
+		$this->service->moveToGuestBackend($this->createUser());
+
+		$this->assertSame('invited@example.tld', $this->userConfig->getValueString('karl', Application::APP_ID, 'email'));
+	}
+
+	public function testRefusesUserOfAnotherBackend(): void {
+		$this->directory->assign('guests_conversion_test_backend', 'karl', 'karl');
+
+		$this->expectException(\RuntimeException::class);
+		$this->service->moveToGuestBackend($this->createUser(''));
 	}
 }
