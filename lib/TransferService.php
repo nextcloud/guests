@@ -12,11 +12,13 @@ namespace OCA\Guests;
 use OCA\Files\Exception\TransferOwnershipException;
 use OCA\Files\Service\OwnershipTransferService;
 use OCA\Guests\AppInfo\Application;
+use OCA\Guests\AuditLog\Operation;
 use OCA\Guests\BackgroundJob\TransferJob;
 use OCA\Guests\Db\Transfer;
 use OCA\Guests\Db\TransferMapper;
 use OCP\AppFramework\QueryException;
 use OCP\BackgroundJob\IJobList;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IUser;
 use OCP\Notification\IManager as INotificationManager;
 use OCP\Share\IManager as IShareManager;
@@ -32,6 +34,7 @@ class TransferService {
 		private readonly IJobList $jobList,
 		private readonly TransferMapper $transferMapper,
 		private readonly LoggerInterface $logger,
+		private readonly IEventDispatcher $eventDispatcher,
 	) {
 	}
 
@@ -69,6 +72,11 @@ class TransferService {
 			$this->shareManager->updateShare($share);
 		}
 
+		$this->eventDispatcher->dispatchTyped(Operation::GuestDataTransferred->event(
+			'Data of guest %s was transferred to user %s',
+			['guestUserId' => $guestUser->getUID(), 'targetUserId' => $user->getUID()],
+		));
+
 		$notification = $this->notificationManager->createNotification();
 		$notification
 			->setApp(Application::APP_ID)
@@ -95,5 +103,10 @@ class TransferService {
 		$this->jobList->add(TransferJob::class, [
 			'id' => $transfer->getId(),
 		]);
+
+		$this->eventDispatcher->dispatchTyped(Operation::TransferRequested->event(
+			'Transfer of guest %s to user %s was requested',
+			['guestUserId' => $source->getUID(), 'targetUserId' => $target],
+		));
 	}
 }
