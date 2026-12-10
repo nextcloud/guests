@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace OCA\Guests\Migration;
 
-use OCA\Guests\UserBackend;
+use OCA\Guests\Service\ConversionService;
 use OCP\IConfig;
 use OCP\IUserManager;
 use OCP\Migration\IOutput;
@@ -24,7 +24,7 @@ class OwncloudGuestsMigration implements IRepairStep {
 		protected LoggerInterface $logger,
 		protected IConfig $config,
 		protected IUserManager $userManager,
-		protected UserBackend $guestUserBackend,
+		protected ConversionService $conversionService,
 	) {
 	}
 
@@ -57,34 +57,22 @@ class OwncloudGuestsMigration implements IRepairStep {
 
 	/**
 	 * For each old guest user, we do the following:
-	 * 1. Create a new guest with the same username and password
-	 * 2. register a new transfer
-	 * 3. Delete the old user
-	 * 4. Delete the old 'isGuest' preference row
-	 * 5. Set the quota to '0 B'
+	 * 1. Move the account to the guests backend, keeping its username and password
+	 * 2. Delete the old 'isGuest' preference row
+	 * 3. Set the quota to '0 B'
 	 */
 	protected function runStep(IOutput $output): void {
 		$output->startProgress(count($this->cachedUserIDs));
 		foreach ($this->cachedUserIDs as $userID) {
 			if ($ocGuest = $this->userManager->get($userID)) {
-				$hashedPassword = $ocGuest->getPasswordHash();
-				if ($hashedPassword) {
-					$this->guestUserBackend->createUser($ocGuest->getUID(), '');
-					$this->guestUserBackend->setPasswordHash($ocGuest->getUID(), $hashedPassword);
-
-					$oldBackend = $ocGuest->getBackend();
-					$oldBackend->deleteUser($ocGuest->getUID());
+				try {
+					$this->conversionService->moveToGuestBackend($ocGuest);
 
 					$this->config->deleteUserValue($userID, 'owncloud', 'isGuest');
 
-					$guestUser = $this->userManager->get($userID);
-					if ($guestUser) {
-						$guestUser->setQuota('0 B');
-					} else {
-						$output->warning('Could not set quota for guest ' . $userID);
-					}
-				} else {
-					$output->warning('Could not get hashed password for guest ' . $userID . ', skipping');
+					$ocGuest->setQuota('0 B');
+				} catch (\Exception $e) {
+					$output->warning('Could not convert guest ' . $userID . ': ' . $e->getMessage() . ', skipping');
 				}
 			} else {
 				$output->warning('Failed to get user data for guest ' . $userID . ', skipping');

@@ -74,7 +74,6 @@ class GuestManager {
 			return null;
 		}
 
-		$this->userBackend->setInitialEmail($userId, $email);
 		$user->setSystemEMailAddress($email);
 		if ($createdBy instanceof IUser) {
 			$this->userConfig->setValueString($userId, Application::APP_ID, ConfigLexicon::USER_CREATED_BY, $createdBy->getUID());
@@ -140,12 +139,13 @@ class GuestManager {
 	 * }>
 	 */
 	public function getGuestsInfo(): array {
-		$guestsInfo = $this->userBackend->getAllGuestAccounts();
-		$guests = array_keys($guestsInfo);
+		$displayNames = $this->userBackend->getDisplayNames();
+		$guests = array_map('strval', array_keys($displayNames));
 		$shareCounts = $this->getShareCountForUsers($guests);
+		$emails = $this->userConfig->getValuesByUsers('settings', 'email', ValueType::STRING, $guests);
 		$createdBy = $this->userConfig->getValuesByUsers(Application::APP_ID, ConfigLexicon::USER_CREATED_BY, ValueType::STRING, $guests);
 
-		return array_map(function (string $uid) use ($createdBy, $guestsInfo, $shareCounts): array {
+		return array_map(function (string $uid) use ($createdBy, $displayNames, $emails, $shareCounts): array {
 			$allSharesCount = count(array_merge(
 				$this->shareManager->getSharedWith($uid, IShare::TYPE_USER, null, -1, 0),
 				$this->shareManager->getSharedWith($uid, IShare::TYPE_GROUP, null, -1, 0),
@@ -154,9 +154,9 @@ class GuestManager {
 				$this->shareManager->getSharedWith($uid, IShare::TYPE_ROOM, null, -1, 0),
 			));
 			return [
-				'email' => $guestsInfo[$uid]['email'] ?? $uid,
+				'email' => $emails[$uid] ?? $uid,
 				'uid' => $uid,
-				'display_name' => $guestsInfo[$uid]['displayname'] ?? $uid,
+				'display_name' => $displayNames[$uid] ?? $uid,
 				'created_by' => $createdBy[$uid] ?? '',
 				'share_count' => $shareCounts[$uid] ?? 0,
 				'share_count_with_circles' => $allSharesCount,
