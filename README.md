@@ -208,6 +208,18 @@ For this to happen the following must be true:
 
 By default the old (guest) account will be disabled after successful conversion. The `config.php` setting `'remove_guest_account_on_conversion' => true` can be set if you want the old account to be deleted rather than disabled.
 
+## Audit log
+
+When the admin_audit app is enabled, Guests writes these entries to the audit log:
+
+| Operation | Logged when |
+| --- | --- |
+| `guests.user.converted_to_guest` | A regular account was converted to a guest account |
+| `guests.transfer.requested` | A transfer of a guest account to a regular account was requested |
+| `guests.guest_data.transferred` | The files and incoming shares of a guest were transferred to a regular account |
+| `guests.settings.updated` | The guest settings were saved |
+| `guests.app_whitelist.reset` | The guest app whitelist was reset to the default |
+
 ## Help & Contributing
 
 - Bug reports: https://github.com/nextcloud/guests/issues (*not* for general troubleshooting assistance)

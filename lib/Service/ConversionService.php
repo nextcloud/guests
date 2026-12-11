@@ -10,8 +10,10 @@ declare(strict_types=1);
 namespace OCA\Guests\Service;
 
 use OCA\Guests\AppInfo\Application;
+use OCA\Guests\AuditLog\Operation;
 use OCA\Guests\ConfigLexicon;
 use OCP\Config\IUserConfig;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IDBConnection;
 use OCP\IUser;
 
@@ -28,6 +30,7 @@ class ConversionService {
 	public function __construct(
 		private readonly IDBConnection $connection,
 		private readonly IUserConfig $userConfig,
+		private readonly IEventDispatcher $eventDispatcher,
 	) {
 	}
 
@@ -77,5 +80,10 @@ class ConversionService {
 		}
 
 		$this->userConfig->setValueString($uid, Application::APP_ID, ConfigLexicon::USER_CREATED_BY, $createdBy->getUID());
+
+		$this->eventDispatcher->dispatchTyped(Operation::ConvertedToGuest->event(
+			'Account %s was converted to a guest account by %s',
+			['userId' => $uid, 'createdBy' => $createdBy->getUID()],
+		));
 	}
 }

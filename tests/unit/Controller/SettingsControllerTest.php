@@ -10,10 +10,13 @@ declare(strict_types=1);
 namespace OCA\Guests\Test\Unit\Controller;
 
 use OCA\Guests\AppWhitelist;
+use OCA\Guests\AuditLog\Operation;
 use OCA\Guests\Config;
 use OCA\Guests\Controller\SettingsController;
 use OCP\AppFramework\Services\IAppConfig;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IRequest;
+use OCP\Log\Audit\CriticalActionPerformedEvent;
 use PHPUnit\Framework\MockObject\MockObject;
 use Test\TestCase;
 
@@ -22,6 +25,7 @@ class SettingsControllerTest extends TestCase {
 	private Config&MockObject $config;
 	private IAppConfig&MockObject $appConfig;
 	private AppWhitelist&MockObject $appWhitelist;
+	private IEventDispatcher&MockObject $eventDispatcher;
 	private SettingsController $controller;
 
 	protected function setUp(): void {
@@ -31,12 +35,14 @@ class SettingsControllerTest extends TestCase {
 		$this->config = $this->createMock(Config::class);
 		$this->appConfig = $this->createMock(IAppConfig::class);
 		$this->appWhitelist = $this->createMock(AppWhitelist::class);
+		$this->eventDispatcher = $this->createMock(IEventDispatcher::class);
 
 		$this->controller = new SettingsController(
 			$this->request,
 			$this->config,
 			$this->appConfig,
 			$this->appWhitelist,
+			$this->eventDispatcher,
 		);
 	}
 
@@ -80,5 +86,42 @@ class SettingsControllerTest extends TestCase {
 			->method('setGuestQuota');
 
 		$this->setConfigWithQuota('not a size');
+	}
+
+	private function expectAuditEvent(Operation $operation, string $message, array $parameters): void {
+		$this->eventDispatcher->expects($this->once())
+			->method('dispatchTyped')
+			->willReturnCallback(function (object $event) use ($operation, $message, $parameters): void {
+				$this->assertInstanceOf(CriticalActionPerformedEvent::class, $event);
+				$this->assertSame($operation->value, $event->getOperation());
+				$this->assertSame($message, $event->getLogMessage());
+				$this->assertSame($parameters, $event->getParameters());
+			});
+	}
+
+	public function testSetConfigLogsAuditEvent(): void {
+		$this->expectAuditEvent(
+			Operation::SettingsUpdated,
+			'Guest settings were updated: app whitelist enabled %s, whitelisted apps %s, external storage allowed %s, other users hidden %s, guest creation restricted to groups %s, guest quota %s, hashed email as user ID %s',
+			[
+				'useWhitelist' => 1,
+				'whitelist' => 'files,spreed',
+				'allowExternalStorage' => 0,
+				'hideUsers' => 1,
+				'createRestrictedToGroup' => 'staff,admin',
+				'guestQuota' => '',
+				'useHashedEmailAsUserID' => 0,
+			],
+		);
+
+		$this->controller->setConfig(true, [' files ', 'spreed'], false, false, true, ['staff', 'admin'], 'not a size');
+	}
+
+	public function testResetWhitelistLogsAuditEvent(): void {
+		$this->appConfig->expects($this->once())
+			->method('deleteAppValue');
+		$this->expectAuditEvent(Operation::AppWhitelistReset, 'The guest app whitelist was reset to the default', []);
+
+		$this->controller->resetWhitelist();
 	}
 }
