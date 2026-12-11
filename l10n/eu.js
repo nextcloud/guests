@@ -16,6 +16,7 @@ OC.L10N.register(
     "Valid until" : "Data hau arte baliogarria",
     "Activate account" : "Aktibatu kontua",
     "View share" : "Ikusi partekatzea",
+    "Guests" : "Gonbidatuak",
     "Data imported" : "Datuak inportatuta",
     "Data from your previous guest account was successfully imported into your new account." : "Aurreko gonbidatu kontuko datuak behar bezala inportatu dira zure kontu berrira.",
     "Create guest accounts for easier collaboration" : "Sortu gonbidatuen kontuak elkarlan errazago baterako",
