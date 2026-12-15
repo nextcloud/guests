@@ -52,6 +52,7 @@ OC.L10N.register(
     "Guests will still be able to see accounts from any group they are added to" : "Gonbidatuek gehitzen zaien edozein taldeko kontuak ikusi ahal izango dituzte edonola ere",
     "Limit guest access to an app's allowlist" : "Mugatu gonbidatuen sarbidea aplikazioen baimen-zerrenda batera",
     "Reset allowlist" : "Baimen-zerrenda hasieratu",
+    "Add guest" : "Gehitu gonbidatua",
     "A user with this ID or email address already exists" : "Badago izen edo e-posta hori duen erabiltzaile bat"
 },
 "nplurals=2; plural=(n != 1);");
