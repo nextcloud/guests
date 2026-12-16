@@ -14,8 +14,8 @@ The Nextcloud Guests app allows you to create users which can only see files sha
 Guests accounts can be created from the share menu by entering either the recipients email or name and choosing *Invite guest*. Once the
 share is created the guest user will receive an email notification about the mail with a link to set their password.
 
-Guests users can only access files shared to them and cannot create any files outside of shares. Additionally, the apps accessible to guest
-accounts are whitelisted.
+Guest users can only access files shared with them and cannot create any files outside of shares. Additionally, the apps accessible to guest
+accounts are limited to an allowlist.
 
 ## Installation
 
@@ -112,11 +112,11 @@ Upon invitation, the group admin must select at least one of their adminstrated 
 
 ### Share acceptance
 
-Guest users automatically accept all files and folders that are shared with them. This is in constract to regular full users (who have to actively accept incoming shares since Nextcloud 18).
+Guest users automatically accept all files and folders that are shared with them. This is in contrast to regular full users (who have to actively accept incoming shares since Nextcloud 18).
 
 ### Restricting app access
 
-Administrators can set a whitelist of apps that guest users have access to.
+Administrators can set an allowlist of apps that guest users have access to.
 
 By default the following are allowed:
 
@@ -133,7 +133,7 @@ By default the following are allowed:
 * `user_status`
 * `weather_status`
 
-In addition, the following apps are always whitelisted to ensure minimal functionality:
+In addition, the following apps are always allowed to ensure minimal functionality:
 
 * core
 * `theming`
@@ -156,7 +156,7 @@ In addition, the following apps are always whitelisted to ensure minimal functio
 * `twofactor_nextcloud_notification`
 * `twofactor_gateway`
 
-Two-factor authentication has to keep working for guests as well, otherwise an instance that enforces it locks them out. So any enabled app that declares a two-factor provider in its `appinfo/info.xml` is allowed too, even when it is not on the list above and the administrator did not whitelist it. Such an app is still offered in the whitelist picker, but ticking or unticking it there makes no difference. Apps that register their provider from the app bootstrap instead cannot be recognised that way, which is why `twofactor_backupcodes` and `twofactor_gateway` are listed by name.
+Two-factor authentication has to keep working for guests as well, otherwise an instance that enforces it locks them out. So any enabled app that declares a two-factor provider in its `appinfo/info.xml` is allowed too, even when it is not on the list above and the administrator did not add it to the allowlist. Such an app is still offered in the allowlist picker, but ticking or unticking it there makes no difference. Apps that register their provider from the app bootstrap instead cannot be recognised that way, which is why `twofactor_backupcodes` and `twofactor_gateway` are listed by name.
 
 ### Hide other users
 
@@ -218,7 +218,7 @@ When the admin_audit app is enabled, Guests writes these entries to the audit lo
 | `guests.transfer.requested` | A transfer of a guest account to a regular account was requested |
 | `guests.guest_data.transferred` | The files and incoming shares of a guest were transferred to a regular account |
 | `guests.settings.updated` | The guest settings were saved |
-| `guests.app_whitelist.reset` | The guest app whitelist was reset to the default |
+| `guests.app_whitelist.reset` | The guest app allowlist was reset to the default |
 
 ## Help & Contributing
 
