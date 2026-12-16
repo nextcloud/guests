@@ -73,10 +73,14 @@ class Mail {
 			$message->useTemplate($emailTemplate);
 			$message->setFrom([
 				Util::getDefaultEmailAddress('sharing-noreply')
-					=> $l10n->t('%s via %s', [
-						$senderDisplayName,
-						$this->defaults->getName()
-					]),
+					=> $l10n->t(
+						// TRANSLATORS Sender name of the guest invitation email, e.g. "Jane Doe via Nextcloud". %1$s is the display name of the person who sent the invitation, %2$s is the name of the Nextcloud instance
+						'%1$s via %2$s',
+						[
+							$senderDisplayName,
+							$this->defaults->getName()
+						]
+					),
 			]);
 
 			if (!is_null($replyTo)) {
