@@ -4,7 +4,7 @@
     "A user with that email already exists." : "Uzanto kun tiu retpoŝtadreso jam ekzistas.",
     "A user with that name already exists." : "Uzanto kun tiu ĉi nomo jam ekzistas.",
     "User successfully created" : "Uzanto sukcese kreita",
-    "%s via %s" : "%s pere de %s",
+    "%1$s via %2$s" : "%1$s pere de %2$s",
     "Couldn't send reset email. Please contact your administrator." : "Ne eblas sendi retpoŝton pri restarigo. Bonvolu kontakti vian administranton.",
     "%1$s shared %2$s with you" : "%1$s kunhavigis %2$s kun vi",
     "Note" : "Noto",

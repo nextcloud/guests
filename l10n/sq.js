@@ -5,7 +5,7 @@ OC.L10N.register(
     "Invalid mail address" : "Adresë email e pavlefshme",
     "A user with that name already exists." : "Ka tashmë një përdorues me këtë emër.",
     "User successfully created" : "Përdoruesi u krijua me sukses",
-    "%s via %s" : "%s nëpërmjet %s",
+    "%1$s via %2$s" : "%1$s nëpërmjet %2$s",
     "Couldn't send reset email. Please contact your administrator." : "S’u dërgua dot email-i i rivendosjes. Ju lutemi, lidhuni me përgjegjësin tuaj.",
     "%1$s shared %2$s with you" : "%1$s ndau %2$s me ju",
     "Note" : "Shënim",

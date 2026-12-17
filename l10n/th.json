@@ -3,7 +3,7 @@
     "Invalid mail address" : "ที่อยู่อีเมลไม่ถูกต้อง",
     "A user with that name already exists." : "มีชื้อผู้ใช้นี้อยู่แล้ว",
     "User successfully created" : "สร้างผู้ใช้เรียบร้อยแล้ว",
-    "%s via %s" : "%s ผ่าน %s",
+    "%1$s via %2$s" : "%1$s ผ่าน %2$s",
     "Couldn't send reset email. Please contact your administrator." : "ไม่สามารถส่งอีเมลรีเซ็ต กรุณาติดต่อผู้ดูแลระบบของคุณ",
     "%1$s shared %2$s with you" : "%1$s ถูกแชร์ %2$s กับคุณ",
     "Note" : "โน้ต",

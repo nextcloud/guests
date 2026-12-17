@@ -7,7 +7,7 @@
     "Failed to authorize" : "Tókst ekki að auðkenna",
     "User already exists" : "Notandi er þegar til",
     "Account not found" : "Notandaaðgangur fannst ekki",
-    "%s via %s" : "%s með %s",
+    "%1$s via %2$s" : "%1$s með %2$s",
     "Couldn't send reset email. Please contact your administrator." : "Gat ekki sent endurstillingu í tölvupósti. Hafðu samband við kerfisstjóra.",
     "%1$s shared %2$s with you" : "%1$s deildi %2$s með þér",
     "Note" : "Minnispunktur",

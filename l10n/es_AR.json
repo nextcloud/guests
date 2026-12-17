@@ -3,7 +3,7 @@
     "Invalid mail address" : "Dirección de correo inválida",
     "A user with that name already exists." : "Un usuario con ese nombre ya existe. ",
     "User successfully created" : "El usuario fue creado exitosamente",
-    "%s via %s" : "%s vía %s",
+    "%1$s via %2$s" : "%1$s vía %2$s",
     "Couldn't send reset email. Please contact your administrator." : "No fue posible enviar el correo de restauración. Favor de contactar a su adminsitrador. ",
     "%1$s shared %2$s with you" : "%1$s ha compartido \"%2$s\" con usted",
     "Note" : "Nota",

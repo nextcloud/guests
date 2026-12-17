@@ -7,7 +7,7 @@ OC.L10N.register(
     "User successfully created" : "El usuario fue creado exitosamente",
     "Failed to authorize" : "Fallo al autorizar",
     "User already exists" : "El usuario ya existe",
-    "%s via %s" : "%s vía %s",
+    "%1$s via %2$s" : "%1$s vía %2$s",
     "Couldn't send reset email. Please contact your administrator." : "No fue posible enviar el correo electrónico de restauración. Por favor contacta a tu adminstrador. ",
     "%1$s shared %2$s with you" : "%1$s le compartió %2$s",
     "Note" : "Nota",
