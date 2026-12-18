@@ -12,6 +12,7 @@ OC.L10N.register(
     "User is not a guest" : "المستخدِم غير موجود",
     "Account not found" : "الحساب غير موجود ",
     "Account is already a guest" : "الحساب ضيف بالفعل",
+    "%1$s via %2$s" : "%1$s عبر %2$s",
     "Couldn't send reset email. Please contact your administrator." : "تعذر إرسال البريد الإلكتروني لإعادة التعيين. يرجى مراجعة المسؤول.",
     "%1$s shared %2$s with you" : "قام%1$s بمشاركة %2$s معك",
     "Note" : "ملاحظة",

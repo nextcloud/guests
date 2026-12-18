@@ -7,6 +7,7 @@ OC.L10N.register(
     "User successfully created" : "L'usuariu creóse con ésitu",
     "User already exists" : "L'usuariu yá esiste",
     "Account not found" : "Nun s'atopó la cuenta",
+    "%1$s via %2$s" : "%1$s per %2$s",
     "Couldn't send reset email. Please contact your administrator." : "Nun se pudo unviar el mensaxe de reaniciu. Ponte en contautu cola alministración.",
     "%1$s shared %2$s with you" : "%1$s compartió «%2$s» contigo",
     "Note" : "Nota",

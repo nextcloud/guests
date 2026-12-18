@@ -9,6 +9,7 @@ OC.L10N.register(
     "Failed to authorize" : "Неуспешно оторизиране",
     "User already exists" : "Вече съществува потребител",
     "Account not found" : "Няма намерен профил",
+    "%1$s via %2$s" : "%1$s чрез %2$s",
     "Couldn't send reset email. Please contact your administrator." : "Изпращането на електронна поща е неуспешно. Моля, свържете се с вашия администратор.",
     "%1$s shared %2$s with you" : "%1$s сподели %2$s с вас",
     "Note" : "Бележка",
