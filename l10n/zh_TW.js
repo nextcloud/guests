@@ -36,6 +36,7 @@ OC.L10N.register(
     "Guest conversion done" : "訪客轉換完成",
     "Conversion of guest {guest} to {user} completed" : "轉換訪客 {guest} 為 {user} 已完成",
     "Create guest accounts for easier collaboration" : "建立訪客帳號，讓協作更簡單",
+    "👥 Allows for better collaboration with external users by allowing users to create guests account.\n\nGuests accounts can be created from the share menu by entering either the recipients email or name and choosing \"create guest account\", once the share is created the guest user will receive an email notification about the mail with a link to set their password.\n\nGuest users can only access files shared with them and cannot create any files outside of shares. Additionally, the apps accessible to guest accounts are limited to an allowlist." : "👥 透過允許使用者建立訪客帳號來與外部使用者有更好的協作。\n\n訪客帳號可以透過在分享選單中輸入收件者電子郵件或名稱並選取「建立訪客帳號」來建立，一旦建立了分享，訪客使用者將會收到設定他們密碼的電子郵件。\n\n訪客使用者僅能存取與其分享的檔案，且無法在分享之外建立任何檔案。此外，訪客帳號可存取的應用程式僅限於白名單中的項目。",
     "Convert to guest account" : "轉換為訪客帳號",
     "The account \"{userId}\" will be converted into a guest account. It keeps its login name and password but becomes a limited guest account, restricted to the apps allowed for guests." : "帳號「{userId}」將會轉換為訪客帳號。該帳號將保留原有的登入名稱和密碼，但會轉變為功能受限的訪客帳號，僅能使用允許訪客使用的應用程式。",
     "This is only possible for accounts that have never logged in. It cannot be undone automatically." : "此功能僅適用於從未登入過的帳號。此操作無法自動撤銷。",
