@@ -19,7 +19,7 @@ c0309c46b2599b0b071961a28fa3e3e8 pr-feedback.yml
 c4c305e03337fe5ca5788619d2194b96 psalm-matrix.yml
 3e3f2e8c60b239e731d4ebe4508aca65 release-relay.yml
 5e9f2d17ce026870ff3644530d2405f6 reuse.yml
-b80caa55ba1b5c2e290781536246b098 sync-workflow-templates.yml
+b98678f4eb572e57fe3e06eee6196b0c sync-workflow-templates.yml
 abcb8206c3f6c5a9dc86cccf57846bfc update-nextcloud-ocp-approve-merge.yml
-eebcecadc8d6576aa4f0927e85903254 update-nextcloud-ocp-matrix.yml
+91dd56717466116ae8bc44a6c499c1e4 update-nextcloud-ocp-matrix.yml
 24eeefce30ee7ccc4c1b14c41b8adbeb npm-build.yml
