@@ -11,6 +11,7 @@ OC.L10N.register(
     "None" : "Няма",
     "Name" : "Назва",
     "Email" : "Электронная пошта",
+    "User ID" : "ID карыстальніка",
     "Default" : "Прадвызначаныя",
     "Invite {name}" : "Запрасіць {name}",
     "Language" : "Мова",

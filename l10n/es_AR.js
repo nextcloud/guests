@@ -14,6 +14,7 @@ OC.L10N.register(
     "None" : "Ninguno",
     "Name" : "Nombre",
     "Email" : "Correo electrónico",
+    "User ID" : "ID de usuario",
     "Default" : "Por defecto",
     "Language" : "Idioma",
     "Unlimited" : "Ilimitado",

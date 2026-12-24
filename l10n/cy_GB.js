@@ -1,10 +1,12 @@
 OC.L10N.register(
     "guests",
     {
+    "%1$s via %2$s" : "%1$s trwy %2$s",
     "Cancel" : "Cancel",
     "None" : "Dim",
     "Name" : "Enw",
     "Email" : "E-bost",
+    "User ID" : "ID defnyddiwr",
     "Language" : "Iaith",
     "Error" : "Gwall"
 },

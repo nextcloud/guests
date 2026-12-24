@@ -14,6 +14,7 @@ OC.L10N.register(
     "None" : "Asnjë",
     "Name" : "Emër",
     "Email" : "Emaili",
+    "User ID" : "ID e përdoruesit",
     "Default" : "Paraprake",
     "Language" : "Gjuha",
     "Unlimited" : "E palimituar",

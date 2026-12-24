@@ -25,6 +25,7 @@ OC.L10N.register(
     "Shared By" : "Deilt af",
     "Shared At" : "Deilt á",
     "Email" : "Tölvupóstur",
+    "User ID" : "Notandaauðkenni",
     "Invited by" : "Boðið af",
     "Received shares" : "Tók á móti sameignum",
     "No guest accounts created" : "Engir gestaaðgangar útbúnir",

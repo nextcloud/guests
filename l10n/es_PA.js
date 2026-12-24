@@ -12,6 +12,7 @@ OC.L10N.register(
     "Cancel" : "Cancel",
     "None" : "Ninguno",
     "Name" : "Nombre",
+    "User ID" : "ID de usuario",
     "Language" : "Idioma",
     "Unlimited" : "Ilimitado",
     "Error" : "Error"

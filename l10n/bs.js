@@ -9,6 +9,7 @@ OC.L10N.register(
     "None" : "Ništa",
     "Name" : "Ime",
     "Email" : "E-pošta",
+    "User ID" : "ID korisnika",
     "Language" : "Jezik",
     "Unlimited" : "Neograničeno",
     "Error" : "Greška"

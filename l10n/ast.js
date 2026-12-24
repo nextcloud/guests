@@ -16,6 +16,7 @@ OC.L10N.register(
     "Name" : "Nome",
     "Guest accounts" : "Cuentes de convidáu",
     "Email" : "Direición de corréu electrónicu",
+    "User ID" : "ID d'usuariu",
     "Default" : "Por defeutu",
     "Language" : "Llingua",
     "Unlimited" : "Ensin llende",
