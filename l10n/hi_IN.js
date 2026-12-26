@@ -8,6 +8,7 @@ OC.L10N.register(
     "None" : "कोई नहीं",
     "Name" : "नाम",
     "Email" : "ईमेल",
+    "User ID" : "उपयोगकर्ता ID",
     "Default" : "डिफ़ॉल्ट",
     "Language" : "भाषा",
     "Unlimited" : "असीमित",

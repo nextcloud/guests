@@ -10,6 +10,7 @@ OC.L10N.register(
     "None" : "Tiada",
     "Name" : "Nama",
     "Email" : "Email",
+    "User ID" : "ID pengguna",
     "Default" : "Lalai",
     "Language" : "Bahasa",
     "Unlimited" : "Tanpa had",

@@ -11,8 +11,10 @@ OC.L10N.register(
     "Valid until" : "Geldig tot",
     "Cancel" : "Cancel",
     "None" : "Geen",
+    "Name" : "Naam",
     "Shared By" : "Gedeel Deur",
     "Shared At" : "Gedeel Om",
+    "User ID" : "Gebruiker-ID",
     "Invited by" : "Genooi deur",
     "Language" : "Taal",
     "Unlimited" : "Onbeperkte"

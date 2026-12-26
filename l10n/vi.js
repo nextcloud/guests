@@ -13,6 +13,7 @@ OC.L10N.register(
     "None" : "Không có",
     "Name" : "Tên",
     "Email" : "Thư điện tử",
+    "User ID" : "ID người dùng",
     "Language" : "Ngôn ngữ",
     "Unlimited" : "Không giới hạn",
     "Error" : "Lỗi"
