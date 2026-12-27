@@ -85,9 +85,13 @@ class RestrictionManager {
 			$this->userBackend->setAllowListing(false);
 			/** @var AppConfigOverwrite $appConfig */
 			$appConfig = $server->get(AppConfigOverwrite::class);
+			// All guests are members of the guest group, so it must not count as a shared group
+			$excludedGroups = json_decode($appConfig->getValueString('core', 'shareapi_only_share_with_group_members_exclude_group_list'), true) ?: [];
+			$excludedGroups[] = GroupBackend::GROUP_NAME;
 			$appConfig->setOverwrite([
 				'core' => [
-					'shareapi_only_share_with_group_members' => 'yes'
+					'shareapi_only_share_with_group_members' => 'yes',
+					'shareapi_only_share_with_group_members_exclude_group_list' => json_encode(array_values(array_unique($excludedGroups)), JSON_THROW_ON_ERROR),
 				]
 			]);
 			$server->registerService(AppConfig::class, fn () => $appConfig);

@@ -22,6 +22,8 @@ use OCP\IUserSession;
  * @package OCA\Guests
  */
 class GroupBackend extends ABackend implements ICountUsersBackend, IGroupDetailsBackend, IHideFromCollaborationBackend {
+	public const GROUP_NAME = 'guest_app';
+
 	/** @var string[] */
 	private array $guestMembers = [];
 
@@ -29,7 +31,7 @@ class GroupBackend extends ABackend implements ICountUsersBackend, IGroupDetails
 		private readonly GuestManager $guestManager,
 		private readonly Config $config,
 		private readonly IUserSession $userSession,
-		private readonly string $groupName = 'guest_app',
+		private readonly string $groupName = self::GROUP_NAME,
 	) {
 	}
 
