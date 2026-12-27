@@ -77,11 +77,12 @@ class RestrictionManager {
 		}
 	}
 
-	public function lateSetupRestrictions(): void {
-		if ($this->guestManager->isGuest($this->userSession->getUser()) && $this->config->hideOtherUsers()) {
+	public function lateSetupRestrictions(?IUser $user = null): void {
+		$user ??= $this->userSession->getUser();
+
+		if ($this->guestManager->isGuest($user) && $this->config->hideOtherUsers()) {
 			/** @var \OC\Server */
 			$server = Server::get(ContainerInterface::class);
-			$server->get(\OCP\Contacts\IManager::class)->clear();
 			$this->userBackend->setAllowListing(false);
 			/** @var AppConfigOverwrite $appConfig */
 			$appConfig = $server->get(AppConfigOverwrite::class);

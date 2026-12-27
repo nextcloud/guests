@@ -122,6 +122,22 @@ class RestrictionManagerTest extends TestCase {
 		$this->restrictionManager->verifyAccess($eventUser);
 	}
 
+	/**
+	 * With token or basic auth the user is not in the session yet when the
+	 * app boots, so the restrictions have to follow the user from the event.
+	 */
+	public function testLateRestrictionsApplyToExplicitGuest(): void {
+		$guest = $this->createMock(IUser::class);
+		$this->guestManager->method('isGuest')
+			->willReturnCallback(static fn (?IUser $user): bool => $user === $guest);
+		$this->config->method('hideOtherUsers')
+			->willReturn(true);
+
+		$this->restrictionManager->lateSetupRestrictions($guest);
+
+		$this->assertSame('yes', Server::get(IConfig::class)->getAppValue('core', self::ONLY_GROUP_MEMBERS, 'no'));
+	}
+
 	public function testGuestGroupIsNoSharedGroupWhenHidingUsers(): void {
 		Server::get(AppConfigOverwrite::class)->setValueString('core', self::EXCLUDE_LIST, '["excluded"]');
 		$this->guestManager->method('isGuest')
@@ -129,6 +145,8 @@ class RestrictionManagerTest extends TestCase {
 		$this->config->method('hideOtherUsers')
 			->willReturn(true);
 
+		// Runs on boot and again on login
+		$this->restrictionManager->lateSetupRestrictions();
 		$this->restrictionManager->lateSetupRestrictions();
 
 		$this->assertSame('["excluded","guest_app"]', Server::get(IConfig::class)->getAppValue('core', self::EXCLUDE_LIST));

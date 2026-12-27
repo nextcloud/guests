@@ -37,5 +37,6 @@ class UserLoggedInListener implements IEventListener {
 		$user = $event->getUser();
 		$this->restrictionManager->verifyAccess($user);
 		$this->restrictionManager->setupRestrictions($user);
+		$this->restrictionManager->lateSetupRestrictions($user);
 	}
 }

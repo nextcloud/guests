@@ -52,9 +52,9 @@ export async function createGuest(
 		response.ok(),
 		`createGuest expected 2xx, got ${response.status()}: ${JSON.stringify(body)}`,
 	).toBeTruthy()
-	const uid = body?.ocs?.data?.id ?? body?.ocs?.data?.uid
+	const uid = body?.ocs?.data?.username
 	if (!uid) {
-		throw new Error(`createGuest: missing id/uid in OCS response: ${JSON.stringify(body)}`)
+		throw new Error(`createGuest: missing username in OCS response: ${JSON.stringify(body)}`)
 	}
 	return String(uid)
 }
