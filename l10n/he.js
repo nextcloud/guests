@@ -7,7 +7,7 @@ OC.L10N.register(
     "A user with that name already exists." : "משתמש בשם זה כבר קיים.",
     "User successfully created" : "משתמש נוצר בהצלחה",
     "Account not found" : "החשבון לא נמצא",
-    "%s via %s" : "%s דרך %s",
+    "%1$s via %2$s" : "%1$s דרך %2$s",
     "Couldn't send reset email. Please contact your administrator." : "לא ניתן היה לשלוח דואר אלקטרוני לאיפוס. יש לפנות למנהל שלך.",
     "%1$s shared %2$s with you" : "%1$s שיתף %2$s איתך",
     "Note" : "פתק",

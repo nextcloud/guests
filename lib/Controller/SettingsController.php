@@ -12,11 +12,13 @@ namespace OCA\Guests\Controller;
 
 use OCA\Guests\AppInfo\Application;
 use OCA\Guests\AppWhitelist;
+use OCA\Guests\AuditLog\Operation;
 use OCA\Guests\Config;
 use OCA\Guests\ConfigLexicon;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\AppFramework\Services\IAppConfig;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IRequest;
 use OCP\Util;
 
@@ -32,6 +34,7 @@ class SettingsController extends Controller {
 		private readonly Config $config,
 		private readonly IAppConfig $appConfig,
 		private readonly AppWhitelist $appWhitelist,
+		private readonly IEventDispatcher $eventDispatcher,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -76,9 +79,23 @@ class SettingsController extends Controller {
 		$this->config->setUseHashedEmailAsUserID($useHashedEmailAsUserID);
 		$this->config->setHideOtherUsers($hideUsers);
 		$this->config->setCreateRestrictedToGroup($createRestrictedToGroup);
-		if ($this->isValidQuota($guestQuota)) {
+		$isValidQuota = $this->isValidQuota($guestQuota);
+		if ($isValidQuota) {
 			$this->config->setGuestQuota($guestQuota);
 		}
+
+		$this->eventDispatcher->dispatchTyped(Operation::SettingsUpdated->event(
+			'Guest settings were updated: app whitelist enabled %s, whitelisted apps %s, external storage allowed %s, other users hidden %s, guest creation restricted to groups %s, guest quota %s, hashed email as user ID %s',
+			[
+				'useWhitelist' => (int)$useWhitelist,
+				'whitelist' => implode(',', $newWhitelist),
+				'allowExternalStorage' => (int)$allowExternalStorage,
+				'hideUsers' => (int)$hideUsers,
+				'createRestrictedToGroup' => implode(',', $createRestrictedToGroup),
+				'guestQuota' => $isValidQuota ? $guestQuota : '',
+				'useHashedEmailAsUserID' => (int)$useHashedEmailAsUserID,
+			],
+		));
 
 		return new DataResponse();
 	}
@@ -120,6 +137,7 @@ class SettingsController extends Controller {
 	 */
 	public function resetWhitelist(): DataResponse {
 		$this->appConfig->deleteAppValue(ConfigLexicon::WHITE_LIST);
+		$this->eventDispatcher->dispatchTyped(Operation::AppWhitelistReset->event('The guest app whitelist was reset to the default'));
 		return new DataResponse([
 			'whitelist' => $this->config->getAppWhitelist(),
 		]);

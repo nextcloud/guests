@@ -3,13 +3,14 @@
     "Invalid mail address" : "Dirección de correo inválida",
     "A user with that name already exists." : "Un usuario con ese nombre ya existe. ",
     "User successfully created" : "El usuario fue creado exitosamente",
-    "%s via %s" : "%s vía %s",
+    "%1$s via %2$s" : "%1$s vía %2$s",
     "Couldn't send reset email. Please contact your administrator." : "No fue posible enviar el correo electrónico de restauración. Por favor contacta a tu adminstrador. ",
     "%1$s shared %2$s with you" : "%1$s ha compartido %2$s contigo",
     "Valid until" : "Válido hasta",
     "Cancel" : "Cancel",
     "None" : "Ninguno",
     "Name" : "Nombre",
+    "User ID" : "ID de usuario",
     "Language" : "Idioma",
     "Unlimited" : "Ilimitado"
 },"pluralForm" :"nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;"

@@ -5,7 +5,7 @@ OC.L10N.register(
     "Invalid mail address" : "Adreça email invalida",
     "A user with that name already exists." : "Un utilizaire amb aqueste nom existís ja.",
     "User already exists" : "L’utilizaire existís ja",
-    "%s via %s" : "%s via %s",
+    "%1$s via %2$s" : "%1$s via %2$s",
     "Couldn't send reset email. Please contact your administrator." : "Impossible de mandar lo corrièl de reïnicializacion. Contactatz vòstre administrator.",
     "Note" : "Nòta",
     "Valid until" : "Valid fins a",

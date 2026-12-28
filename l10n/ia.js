@@ -8,6 +8,8 @@ OC.L10N.register(
     "Valid until" : "Valide usque",
     "Cancel" : "Cancel",
     "None" : "Nulle",
+    "Name" : "Nomine",
+    "User ID" : "ID de usator",
     "Language" : "Lingua",
     "Unlimited" : "Ilimitate",
     "Error" : "Error"

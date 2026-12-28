@@ -10,11 +10,14 @@ declare(strict_types=1);
 namespace OCA\Guests\Test\Unit\Service;
 
 use OCA\Guests\AppInfo\Application;
+use OCA\Guests\AuditLog\Operation;
 use OCA\Guests\ConfigLexicon;
 use OCA\Guests\Service\ConversionService;
 use OCP\Config\IUserConfig;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IDBConnection;
 use OCP\IUser;
+use OCP\Log\Audit\CriticalActionPerformedEvent;
 use OCP\Server;
 use PHPUnit\Framework\MockObject\MockObject;
 use Test\TestCase;
@@ -25,6 +28,7 @@ use Test\TestCase;
 class ConversionServiceTest extends TestCase {
 	private IDBConnection $db;
 	private IUserConfig&MockObject $userConfig;
+	private IEventDispatcher&MockObject $eventDispatcher;
 	private ConversionService $service;
 
 	protected function setUp(): void {
@@ -33,7 +37,8 @@ class ConversionServiceTest extends TestCase {
 		$this->db = Server::get(IDBConnection::class);
 		$this->cleanup();
 		$this->userConfig = $this->createMock(IUserConfig::class);
-		$this->service = new ConversionService($this->db, $this->userConfig);
+		$this->eventDispatcher = $this->createMock(IEventDispatcher::class);
+		$this->service = new ConversionService($this->db, $this->userConfig, $this->eventDispatcher);
 	}
 
 	protected function tearDown(): void {
@@ -84,6 +89,15 @@ class ConversionServiceTest extends TestCase {
 		$this->userConfig->expects($this->once())
 			->method('setValueString')
 			->with('karl', Application::APP_ID, ConfigLexicon::USER_CREATED_BY, 'admin');
+
+		$this->eventDispatcher->expects($this->once())
+			->method('dispatchTyped')
+			->willReturnCallback(function (object $event): void {
+				$this->assertInstanceOf(CriticalActionPerformedEvent::class, $event);
+				$this->assertSame(Operation::ConvertedToGuest->value, $event->getOperation());
+				$this->assertSame('Account %s was converted to a guest account by %s', $event->getLogMessage());
+				$this->assertSame(['userId' => 'karl', 'createdBy' => 'admin'], $event->getParameters());
+			});
 
 		$this->service->convertToGuest($user, $createdBy);
 

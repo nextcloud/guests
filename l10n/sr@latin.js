@@ -6,6 +6,7 @@ OC.L10N.register(
     "Cancel" : "Poništi",
     "None" : "Ništa",
     "Name" : "Ime",
+    "User ID" : "Korisnički ID",
     "Language" : "Jezik",
     "Error" : "Greška"
 },

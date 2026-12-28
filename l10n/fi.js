@@ -11,7 +11,7 @@ OC.L10N.register(
     "User already exists" : "Käyttäjä on jo olemassa",
     "User is not a guest" : "Käyttäjä ei ole vieras",
     "Account not found" : "Tiliä ei löydy",
-    "%s via %s" : "%s (palvelun %s kautta)",
+    "%1$s via %2$s" : "%1$s palvelun %2$s kautta",
     "Couldn't send reset email. Please contact your administrator." : "Palautussähköpostin lähettäminen ei onnistunut. Ota yhteys ylläpitäjään.",
     "%1$s shared %2$s with you" : "%1$s jakoi kohteen %2$s kanssasi",
     "Note" : "Huomio",

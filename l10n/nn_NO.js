@@ -10,6 +10,7 @@ OC.L10N.register(
     "None" : "Ingen",
     "Name" : "Namn",
     "Email" : "Epost",
+    "User ID" : "Brukar-ID",
     "Language" : "Språk",
     "Unlimited" : "Ubegrensa",
     "Error" : "Feil",

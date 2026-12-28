@@ -41,11 +41,11 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@nextcloud/browserslist-config": "^3.1.2",
-    "@nextcloud/e2e-test-server": "^0.6.1",
+    "@nextcloud/e2e-test-server": "^0.7.0",
     "@nextcloud/stylelint-config": "^3.2.2",
     "@nextcloud/typings": "^1.10.0",
     "@nextcloud/vite-config": "^2.5.2",
-    "@playwright/test": "^1.63.0",
+    "@playwright/test": "^1.66.0",
     "@vue/tsconfig": "^0.9.1",
     "vite": "^7.3.2"
   },
@@ -56,14 +56,14 @@
     "@nextcloud/eslint-config": "^9.0.1",
     "@nextcloud/event-bus": "^3.3.3",
     "@nextcloud/initial-state": "^3.0.0",
-    "@nextcloud/l10n": "^3.4.1",
+    "@nextcloud/l10n": "^3.5.0",
     "@nextcloud/logger": "^3.0.3",
     "@nextcloud/router": "^3.2.0",
     "@nextcloud/sharing": "^0.4.0",
-    "@nextcloud/vue": "^9.13.1",
+    "@nextcloud/vue": "^9.15.0",
     "email-validator": "^2.0.4",
-    "vue": "^3.5.43",
-    "vue-material-design-icons": "^5.3.1"
+    "vue": "^3.5.45",
+    "vue-material-design-icons": "^5.4.0"
   },
   "engines": {
     "node": "^24.0.0",

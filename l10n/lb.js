@@ -9,6 +9,7 @@ OC.L10N.register(
     "None" : "Keng",
     "Name" : "Numm",
     "Email" : "Email",
+    "User ID" : "Benotzer-ID",
     "Default" : "Standard",
     "Language" : "Sprooch",
     "Unlimited" : "Onbegrenzt",

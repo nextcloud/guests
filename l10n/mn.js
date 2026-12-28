@@ -5,7 +5,7 @@ OC.L10N.register(
     "Invalid mail address" : "Буруу и-мэйл хаяг",
     "Failed to authorize" : "Зөвшөөрөл олгоход алдаа гарлаа",
     "User already exists" : "Хэрэглэгч аль хэдийн байна",
-    "%s via %s" : "%s %s-аар",
+    "%1$s via %2$s" : "%1$s %2$s-аар",
     "Couldn't send reset email. Please contact your administrator." : "–ù—É—É—Ü “Ø–≥ —Å–æ–ª–∏—Ö —Ü–∞—Ö–∏–º —à—É—É–¥–∞–Ω —è–≤—Å–∞–Ω–≥“Ø–π. –ê–¥–º–∏–Ω—Ç–∞–π —Ö–æ–ª–±–æ–æ –±–∞—Ä–∏–Ω–∞ —É—É.",
     "%1$s shared %2$s with you" : "%1$s %2$s-г тантай хуваалцсан",
     "Note" : "Тэмдэглэл",
