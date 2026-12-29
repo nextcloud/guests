@@ -18,6 +18,7 @@
 >
     <stubs>
         <file name="tests/stub.php" preloadClasses="true"/>
+        <file name="tests/stubs/oc_repair_events_repairwarningevent.php" />
     </stubs>
     <projectFiles>
         <directory name="lib" />
