@@ -97,7 +97,7 @@
     "Reset allowlist" : "Lijst met toegestane apps terugzetten",
     "Default quota for new guest accounts" : "Standaardquotum voor nieuwe gastaccounts",
     "Add guest" : "Gast toevoegen",
-    "A user with this ID or email address already exists" : "Er bestaat al een gebruiker met dit ID of e-mailadres",
+    "A user with this ID or email address already exists" : "Er bestaat al een gebruiker met deze ID of e-mailadres",
     "Guest will be converted to a regular account with the account name \"{userId}\" soon" : "Het gastaccount wordt binnenkort omgezet naar een normaal account met de accountnaam \"{userId}\"",
     "Account \"{userId}\" was converted into a guest account" : "Account \"{userId}\" is omgezet in een gastaccount"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
