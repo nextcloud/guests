@@ -68,6 +68,28 @@ class AppWhitelistTest extends TestCase {
 		$this->assertTrue($this->appWhitelist->isUrlAllowed($user, '/apps/foo/...'));
 	}
 
+	public function testGuestPreferencesFollowTargetAppWhitelist(): void {
+		$this->config->method('getAppWhitelist')
+			->willReturn(['spreed']);
+		$this->config->method('useWhitelist')
+			->willReturn(true);
+		$this->guestManager->method('isGuest')
+			->willReturn(true);
+		$this->appManager->method('cleanAppId')
+			->willReturnArgument(0);
+		$user = $this->createStub(IUser::class);
+		$api = '/apps/provisioning_api/api/v1';
+		$preferences = $api . '/config/users';
+
+		$this->assertTrue($this->appWhitelist->isUrlAllowed($user, $preferences . '/spreed/conversations_group_mode'));
+		$this->assertTrue($this->appWhitelist->isUrlAllowed($user, '/ocsapp' . $preferences . '/spreed'));
+		$this->assertTrue($this->appWhitelist->isUrlAllowed($user, '/index.php' . $preferences . '/spreed/key'));
+		$this->assertFalse($this->appWhitelist->isUrlAllowed($user, $preferences . '/news/key'));
+		$this->assertFalse($this->appWhitelist->isUrlAllowed($user, $preferences . '/news'));
+		$this->assertFalse($this->appWhitelist->isUrlAllowed($user, $preferences . '/spreed/key/extra'));
+		$this->assertFalse($this->appWhitelist->isUrlAllowed($user, $api . '/users'));
+	}
+
 	public function testIsUrlAllowedNoWhitelist(): void {
 		$this->config->method('getAppWhitelist')
 			->willReturn(['foo', 'bar']);

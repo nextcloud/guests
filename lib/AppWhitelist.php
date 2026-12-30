@@ -78,9 +78,17 @@ class AppWhitelist {
 
 	public function isUrlAllowed(IUser $user, string|false $url): bool {
 		if ($this->guestManager->isGuest($user) && $this->isWhitelistEnabled()) {
-			$app = $this->getRequestedApp($url);
+			$path = $this->normalizePath($url);
+			$app = $this->getRequestedApp($path);
 
 			if ($this->isAppWhitelisted($app)) {
+				return true;
+			}
+
+			// The provisioning API handles personal preferences on behalf of other apps.
+			if ($app === 'provisioning_api'
+				&& preg_match('#^/(?:ocsapp/)?apps/provisioning_api/api/v1/config/users/([a-z0-9_-]+)(?:/[^/]+)?$#D', $path, $matches)
+				&& $this->isAppWhitelisted($matches[1])) {
 				return true;
 			}
 
@@ -99,9 +107,9 @@ class AppWhitelist {
 
 	public function verifyAccess(IUser $user, IRequest $request): void {
 		$url = $request->getPathInfo();
-		$app = $this->getRequestedApp($url);
 
 		if (!$this->isUrlAllowed($user, $url)) {
+			$app = $this->getRequestedApp($this->normalizePath($url));
 			header('HTTP/1.0 403 Forbidden');
 			Template::printErrorPage($this->l10n->t(
 				'Access to this resource (%s) is forbidden for guests.',
@@ -111,17 +119,29 @@ class AppWhitelist {
 		}
 	}
 
-	/**
-	 * Core has \OC::$REQUESTEDAPP but it isn't set until the routes are matched
-	 * taken from \OC\Route\Router::match()
-	 */
-	private function getRequestedApp(string|false $url): string {
+	private function normalizePath(string|false $url): string {
+		if ($url === false) {
+			return '';
+		}
+
 		if (substr($url, 0, $this->baseUrlLength) === $this->baseUrl) {
 			$url = substr($url, $this->baseUrlLength);
 		}
 
 		if (str_starts_with($url, '/index.php/')) {
 			$url = substr($url, 10);
+		}
+
+		return $url;
+	}
+
+	/**
+	 * Core has \OC::$REQUESTEDAPP but it isn't set until the routes are matched
+	 * taken from \OC\Route\Router::match()
+	 */
+	private function getRequestedApp(string $url): string {
+		if ($url === '') {
+			return '';
 		}
 
 		if (str_starts_with($url, '/apps/')) {
