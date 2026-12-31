@@ -81,7 +81,7 @@ OC.L10N.register(
     "The admin group is always allowed to create guest accounts" : "กลุ่มผู้ดูแลระบบได้รับอนุญาตให้สร้างบัญชีผู้เยี่ยมชมเสมอ",
     "Guest accounts are grouped under a virtual group in the account manager" : "บัญชีผู้เยี่ยมชมจะจัดอยู่ในกลุ่มเสมือนในตัวจัดการบัญชี",
     "Guests are simple, limited accounts you can give to people outside your Nextcloud instance." : "ผู้เยี่ยมชมคือบัญชีแบบง่ายและมีสิทธิ์จำกัด ที่คุณมอบให้บุคคลภายนอกอินสแตนซ์ Nextcloud ของคุณได้",
-    "They do not get their own storage, but can log in and work together on files, folders and chats you share with them." : "ผู้เยี่ยมชมไม่มีพื้นที่จัดเก็บของตนเอง แต่สามารถเข้าสู่ระบบและทำงานร่วมกันในไฟล์ โฟลเดอร์ และแชทที่คุณแชร์ให้ได้",
+    "They do not get their own storage, but can log in and work together on files, folders and chats you share with them." : "ผู้เยี่ยมชมไม่มีพื้นที่จัดเก็บของตนเอง แต่สามารถเข้าสู่ระบบและทำงานร่วมกันในไฟล์ โฟลเดอร์ และแชตที่คุณแชร์ให้ได้",
     "Guests are always identified as such, to make it clear who is part of your team and who is an external collaborator." : "ผู้เยี่ยมชมจะถูกระบุว่าเป็นผู้เยี่ยมชมเสมอ เพื่อให้ชัดเจนว่าใครเป็นสมาชิกในทีมและใครเป็นผู้ร่วมงานภายนอก",
     "Use them when you want to collaborate with friends, clients or partners without having to create full user accounts." : "ใช้บัญชีผู้เยี่ยมชมเมื่อคุณต้องการทำงานร่วมกับเพื่อน ลูกค้า หรือพันธมิตร โดยไม่ต้องสร้างบัญชีผู้ใช้เต็มรูปแบบ",
     "Creating guests accounts is restricted while \"Restrict accounts to only share with accounts in their groups\" is enabled." : "การสร้างบัญชีผู้เยี่ยมชมถูกจำกัด ขณะที่เปิดใช้ \"จำกัดให้บัญชีแชร์ได้เฉพาะกับบัญชีในกลุ่มของตน\"",
