@@ -77,17 +77,22 @@ class RestrictionManager {
 		}
 	}
 
-	public function lateSetupRestrictions(): void {
-		if ($this->guestManager->isGuest($this->userSession->getUser()) && $this->config->hideOtherUsers()) {
+	public function lateSetupRestrictions(?IUser $user = null): void {
+		$user ??= $this->userSession->getUser();
+
+		if ($this->guestManager->isGuest($user) && $this->config->hideOtherUsers()) {
 			/** @var \OC\Server */
 			$server = Server::get(ContainerInterface::class);
-			$server->get(\OCP\Contacts\IManager::class)->clear();
 			$this->userBackend->setAllowListing(false);
 			/** @var AppConfigOverwrite $appConfig */
 			$appConfig = $server->get(AppConfigOverwrite::class);
+			// All guests are members of the guest group, so it must not count as a shared group
+			$excludedGroups = json_decode($appConfig->getValueString('core', 'shareapi_only_share_with_group_members_exclude_group_list'), true) ?: [];
+			$excludedGroups[] = GroupBackend::GROUP_NAME;
 			$appConfig->setOverwrite([
 				'core' => [
-					'shareapi_only_share_with_group_members' => 'yes'
+					'shareapi_only_share_with_group_members' => 'yes',
+					'shareapi_only_share_with_group_members_exclude_group_list' => json_encode(array_values(array_unique($excludedGroups)), JSON_THROW_ON_ERROR),
 				]
 			]);
 			$server->registerService(AppConfig::class, fn () => $appConfig);
